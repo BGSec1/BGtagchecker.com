@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>_BG_ Tag Checker | War Commander</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: #ffffff; text-align: center; padding: 40px 20px; margin: 0; }
+        .container { max-width: 500px; margin: 0 auto; background: #1e1e1e; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h1 { color: #00e676; margin-bottom: 5px; }
+        p { color: #aaaaaa; font-size: 14px; margin-bottom: 25px; }
+        input { width: 85%; padding: 15px; font-size: 18px; text-transform: uppercase; border: 2px solid #333; border-radius: 6px; background: #2a2a2a; color: #fff; text-align: center; outline: none; }
+        input:focus { border-color: #00e676; }
+        #result { margin-top: 25px; padding: 20px; border-radius: 6px; font-size: 18px; display: none; }
+        .ally { background-color: rgba(0, 230, 118, 0.15); border: 1px solid #00e676; color: #00e676; }
+        .enemy { background-color: rgba(255, 82, 82, 0.15); border: 1px solid #ff5252; color: #ff5252; }
+        .nap { background-color: rgba(255, 215, 64, 0.15); border: 1px solid #ffd740; color: #ffd740; }
+        .unknown { background-color: rgba(158, 158, 158, 0.15); border: 1px solid #9e9e9e; color: #cccccc; }
+        .note { display: block; font-size: 14px; color: #ffffff; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>_BG_ TAG CHECKER</h1>
+    <p>Въведете таг на клан (без скоби), за да проверите статуса</p>
+    <input type="text" id="tagInput" placeholder="Напр. KT, IWA..." onkeyup="checkTag()">
+    <div id="result"></div>
+</div>
+
+<script>
+    // ТУК ДОБАВЯТЕ ВАШИТЕ ТАГОВЕ (винаги с ГЛАВНИ букви)
+    const clanDatabase = {
+        "_BG_": { status: "СЪЮЗНИК (Наш клан)", type: "ally", note: "Не атакувай!" },
+        "KT": { status: "СЪЮЗНИК", type: "ally", note: "Пълен съюз с KT групата." },
+        "IWA": { status: "ПАКТ (NAP)", type: "nap", note: "Ненападение, освен при провокация." },
+        "BAD": { status: "ВРАГ", type: "enemy", note: "Атакувай при всяка възможност!" }
+    };
+
+    function checkTag() {
+        const input = document.getElementById("tagInput").value.trim().toUpperCase();
+        const resultDiv = document.getElementById("result");
+
+        if (input === "") {
+            resultDiv.style.display = "none";
+            return;
+        }
+
+        resultDiv.style.display = "block";
+        if (clanDatabase[input]) {
+            const clan = clanDatabase[input];
+            resultDiv.className = clan.type;
+            resultDiv.innerHTML = `<strong>[${input}] - ${clan.status}</strong><span class="note">${clan.note}</span>`;
+        } else {
+            resultDiv.className = "unknown";
+            resultDiv.innerHTML = `<strong>[${input}] - НЕИЗВЕСТЕН</strong><span class="note">Няма информация в базата на _BG_.</span>`;
+        }
+    }
+</script>
+
+</body>
+</html>
