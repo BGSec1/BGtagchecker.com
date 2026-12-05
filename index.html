@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,18 +23,18 @@
 
 <div class="container">
     <h1>_BG_ TAG CHECKER</h1>
-    <p>Въведете таг на клан (без скоби), за да проверите статуса</p>
-    <input type="text" id="tagInput" placeholder="Напр. KT, IWA..." onkeyup="checkTag()">
+    <p>Enter a clan tag (without brackets) to check diplomatic status</p>
+    <input type="text" id="tagInput" placeholder="e.g. KT, IWA..." onkeyup="checkTag()">
     <div id="result"></div>
 </div>
 
 <script>
-    // ТУК ДОБАВЯТЕ ВАШИТЕ ТАГОВЕ (винаги с ГЛАВНИ букви)
+    // ADD YOUR TAGS HERE (always in UPPERCASE)
     const clanDatabase = {
-        "_BG_": { status: "СЪЮЗНИК (Наш клан)", type: "ally", note: "Не атакувай!" },
-        "KT": { status: "СЪЮЗНИК", type: "ally", note: "Пълен съюз с KT групата." },
-        "IWA": { status: "ПАКТ (NAP)", type: "nap", note: "Ненападение, освен при провокация." },
-        "BAD": { status: "ВРАГ", type: "enemy", note: "Атакувай при всяка възможност!" }
+        "_BG_": { status: "ALLY (Our Clan)", type: "ally", note: "Do not attack!" },
+        "KT": { status: "ALLY", type: "ally", note: "Full alliance with KT group." },
+        "IWA": { status: "NAP (Non-Aggression Pact)", type: "nap", note: "Do not attack unless provoked." },
+        "BAD": { status: "ENEMY", type: "enemy", note: "Attack on sight!" }
     };
 
     function checkTag() {
@@ -53,7 +53,7 @@
             resultDiv.innerHTML = `<strong>[${input}] - ${clan.status}</strong><span class="note">${clan.note}</span>`;
         } else {
             resultDiv.className = "unknown";
-            resultDiv.innerHTML = `<strong>[${input}] - НЕИЗВЕСТЕН</strong><span class="note">Няма информация в базата на _BG_.</span>`;
+            resultDiv.innerHTML = `<strong>[${input}] - UNKNOWN</strong><span class="note">No information in _BG_ database.</span>`;
         }
     }
 </script>
